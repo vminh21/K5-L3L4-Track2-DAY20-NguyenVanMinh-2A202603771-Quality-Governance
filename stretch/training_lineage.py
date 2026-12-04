@@ -19,7 +19,14 @@ def training_run_record(gate: dict, snapshot: dict, params: dict) -> dict:
      "params": params}
     Giá trị tag là chuỗi (MLflow lưu tag dạng chuỗi).
     """
-    raise NotImplementedError("TODO S12: training_run_record")
+    if gate["decision"] != "PUBLISH":
+        return {"allowed": False, "reason": "GATE_" + gate["decision"], "tags": {}}
+    tags = {"lineage.dataset_name": snapshot["name"], "lineage.dataset_version": snapshot["version"],
+            "lineage.dataset_sha256": snapshot["sha256"], "lineage.gate_decision": gate["decision"],
+            "lineage.candidate_id": gate["candidate_id"]}
+    return {"allowed": True, "reason": None, "tags": {key: str(value) for key, value in tags.items()},
+            "dataset": {"name": snapshot["name"], "digest": snapshot["sha256"][:16],
+                        "context": "training", "rows": snapshot["rows"]}, "params": dict(params)}
 
 
 def training_event(record: dict, mlflow_run_id: str, experiment: str, event_time: str) -> dict:
@@ -33,7 +40,19 @@ def training_event(record: dict, mlflow_run_id: str, experiment: str, event_time
     - outputs rỗng. validate_full phải qua.
     record không cho phép thì ném ValueError.
     """
-    raise NotImplementedError("TODO S12: training_event")
+    from lib.clock import parse_utc, run_id
+    from lib.runevent import dataset, to_wire
+    from lib.types import DatasetRef, RunContext
+    from stretch.ol_facets import NAMESPACE, PRODUCER, MLFLOW_SCHEMA
+    if not record["allowed"]:
+        raise ValueError("Cổng chưa cho phép huấn luyện")
+    tags = record["tags"]
+    version = tags["lineage.dataset_version"]
+    context = RunContext(run_id(version, TRAIN_JOB), TRAIN_JOB, parse_utc(event_time))
+    event = to_wire(context, "COMPLETE", [dataset(DatasetRef(NAMESPACE, tags["lineage.dataset_name"], version))], [])
+    event["run"]["facets"]["mlflow"] = {"_producer": PRODUCER, "_schemaURL": MLFLOW_SCHEMA,
+        "runId": mlflow_run_id, "experiment": experiment, "datasetDigest": record["dataset"]["digest"]}
+    return event
 
 
 def log_to_mlflow(record: dict, tracking_uri: str, experiment: str) -> str:
@@ -45,4 +64,25 @@ def log_to_mlflow(record: dict, tracking_uri: str, experiment: str) -> str:
     (mlflow.data.MetaDataset cần mlflow.types/numpy nên không chạy với bản skinny.)
     Trả run_id. Không gọi mạng ngoài: tracking_uri là sqlite cục bộ trong bài kiểm.
     """
-    raise NotImplementedError("TODO S12: log_to_mlflow")
+    if not record["allowed"]:
+        raise ValueError("Cổng chưa cho phép huấn luyện")
+    import json
+    from mlflow.tracking import MlflowClient
+    from mlflow.entities import Dataset, DatasetInput, InputTag
+    client = MlflowClient(tracking_uri=tracking_uri)
+    existing = client.get_experiment_by_name(experiment)
+    experiment_id = existing.experiment_id if existing else client.create_experiment(experiment)
+    run = client.create_run(experiment_id, tags=record["tags"])
+    identifier = run.info.run_id
+    try:
+        for key, value in record["params"].items():
+            client.log_param(identifier, key, value)
+        data = record["dataset"]
+        dataset = Dataset(name=data["name"], digest=data["digest"], source_type="code",
+                          source=json.dumps({"tags": record["tags"], "rows": data["rows"]}, sort_keys=True))
+        client.log_inputs(identifier, [DatasetInput(dataset, [InputTag("mlflow.data.context", data["context"])])])
+        client.set_terminated(identifier, "FINISHED")
+    except Exception:
+        client.set_terminated(identifier, "FAILED")
+        raise
+    return identifier
