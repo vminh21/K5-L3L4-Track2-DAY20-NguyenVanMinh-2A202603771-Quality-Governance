@@ -1,0 +1,887 @@
+{
+  "events": [
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:00Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51",
+        "facets": {}
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "DAG"
+          }
+        }
+      },
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:01Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "643c275b-a10c-5a14-a4b5-f9404bcfb5d8",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.ingest_orders",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "source.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "eventType": "COMPLETE",
+      "eventTime": "2026-12-04T00:00:02Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "643c275b-a10c-5a14-a4b5-f9404bcfb5d8",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.ingest_orders",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "source.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "bronze.order_events",
+          "facets": {}
+        }
+      ]
+    },
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:03Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "3f665347-6f12-5dd0-84e1-eac4b1ceeba6",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.normalize_orders",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "bronze.order_events",
+          "facets": {}
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "eventType": "COMPLETE",
+      "eventTime": "2026-12-04T00:00:04Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "3f665347-6f12-5dd0-84e1-eac4b1ceeba6",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.normalize_orders",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "bronze.order_events",
+          "facets": {}
+        }
+      ],
+      "outputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "silver.orders",
+          "facets": {}
+        }
+      ]
+    },
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:05Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "b34776db-8466-509c-9a23-a289d509e885",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.publish_gold",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "silver.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "eventType": "COMPLETE",
+      "eventTime": "2026-12-04T00:00:06Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "b34776db-8466-509c-9a23-a289d509e885",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.publish_gold",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "silver.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "gold.daily_revenue",
+          "facets": {}
+        }
+      ]
+    },
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:07Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "13df1602-d7b3-5cbf-96f0-769be039534e",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.serve_orders_agent",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "silver.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "eventType": "COMPLETE",
+      "eventTime": "2026-12-04T00:00:08Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "13df1602-d7b3-5cbf-96f0-769be039534e",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.serve_orders_agent",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "silver.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "serving.orders_agent",
+          "facets": {}
+        }
+      ]
+    },
+    {
+      "eventType": "COMPLETE",
+      "eventTime": "2026-12-04T00:00:09Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51",
+        "facets": {}
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "DAG"
+          }
+        }
+      },
+      "inputs": [],
+      "outputs": []
+    }
+  ],
+  "graph": [
+    {
+      "upstream": "n20_orders_daily.ingest_orders",
+      "downstream": "n20_orders_daily.normalize_orders",
+      "dataset": "bronze.order_events"
+    },
+    {
+      "upstream": "n20_orders_daily.normalize_orders",
+      "downstream": "n20_orders_daily.publish_gold",
+      "dataset": "silver.orders"
+    },
+    {
+      "upstream": "n20_orders_daily.normalize_orders",
+      "downstream": "n20_orders_daily.serve_orders_agent",
+      "dataset": "silver.orders"
+    }
+  ],
+  "failed_events": [
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:00Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51",
+        "facets": {}
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "DAG"
+          }
+        }
+      },
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:01Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "643c275b-a10c-5a14-a4b5-f9404bcfb5d8",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.ingest_orders",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "source.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "eventType": "COMPLETE",
+      "eventTime": "2026-12-04T00:00:02Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "643c275b-a10c-5a14-a4b5-f9404bcfb5d8",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.ingest_orders",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "source.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "bronze.order_events",
+          "facets": {}
+        }
+      ]
+    },
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:03Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "3f665347-6f12-5dd0-84e1-eac4b1ceeba6",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.normalize_orders",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "bronze.order_events",
+          "facets": {}
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "eventType": "COMPLETE",
+      "eventTime": "2026-12-04T00:00:04Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "3f665347-6f12-5dd0-84e1-eac4b1ceeba6",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.normalize_orders",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "bronze.order_events",
+          "facets": {}
+        }
+      ],
+      "outputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "silver.orders",
+          "facets": {}
+        }
+      ]
+    },
+    {
+      "eventType": "START",
+      "eventTime": "2026-12-04T00:00:05Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "b34776db-8466-509c-9a23-a289d509e885",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.publish_gold",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "silver.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "eventType": "FAIL",
+      "eventTime": "2026-12-04T00:00:06Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "b34776db-8466-509c-9a23-a289d509e885",
+        "facets": {
+          "parent": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ParentRunFacet.json",
+            "run": {
+              "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+            },
+            "job": {
+              "namespace": "urn:ai20k:t2:day20",
+              "name": "n20_orders_daily"
+            },
+            "root": {
+              "run": {
+                "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51"
+              },
+              "job": {
+                "namespace": "urn:ai20k:t2:day20",
+                "name": "n20_orders_daily"
+              }
+            }
+          }
+        }
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily.publish_gold",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "TASK"
+          }
+        }
+      },
+      "inputs": [
+        {
+          "namespace": "urn:ai20k:t2:day20",
+          "name": "silver.orders",
+          "facets": {}
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "eventType": "FAIL",
+      "eventTime": "2026-12-04T00:00:07Z",
+      "producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+      "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+      "run": {
+        "runId": "8a8403fc-d6bf-57e7-838d-5d3e89b3ec51",
+        "facets": {}
+      },
+      "job": {
+        "namespace": "urn:ai20k:t2:day20",
+        "name": "n20_orders_daily",
+        "facets": {
+          "jobType": {
+            "_producer": "https://github.com/VinUni-AI20k/GD2-Track2-Day20-Quality-Governance-Lab/releases/tag/v1.0.0",
+            "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json",
+            "processingType": "BATCH",
+            "integration": "AIRFLOW",
+            "jobType": "DAG"
+          }
+        }
+      },
+      "inputs": [],
+      "outputs": []
+    }
+  ]
+}

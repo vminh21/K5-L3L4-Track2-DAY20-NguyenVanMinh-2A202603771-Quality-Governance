@@ -1,0 +1,10 @@
+{
+  "decision": "HOLD",
+  "future_features": [
+    "i-002",
+    "i-003"
+  ],
+  "overlap_orders": [
+    "O-1042"
+  ]
+}

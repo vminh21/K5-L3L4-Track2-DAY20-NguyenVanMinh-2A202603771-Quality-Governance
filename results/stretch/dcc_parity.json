@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "case": "minor_rename",
+      "core": "BLOCK",
+      "core_reason": "BREAKING_REQUIRES_MAJOR",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "minor_rename.xml"
+    },
+    {
+      "case": "major_unapproved",
+      "core": "BLOCK",
+      "core_reason": "MISSING_CONSUMER_APPROVAL",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "major_unapproved.xml"
+    },
+    {
+      "case": "major_approved",
+      "core": "PASS",
+      "core_reason": "MIGRATION_VERIFIED",
+      "breaking_exit": 1,
+      "ci_exit": 0,
+      "junit": "major_approved.xml"
+    }
+  ],
+  "explanation": "DCC checks schema compatibility and fixture data; the core gate additionally requires trusted consumer approvals bound to the candidate SHA-256 and a verified migration. Thus a schema-valid major without approvals still BLOCKs in core."
+}

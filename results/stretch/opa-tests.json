@@ -1,0 +1,62 @@
+[
+  {
+    "location": {
+      "file": "policy/orders_authz_test.rego",
+      "row": 12,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_unknown",
+    "duration": 1672375
+  },
+  {
+    "location": {
+      "file": "policy/orders_authz_test.rego",
+      "row": 31,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_deny_other_region",
+    "duration": 1703334
+  },
+  {
+    "location": {
+      "file": "policy/orders_authz_test.rego",
+      "row": 26,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_deny_resource",
+    "duration": 1789542
+  },
+  {
+    "location": {
+      "file": "policy/orders_authz_test.rego",
+      "row": 16,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_deny_role",
+    "duration": 3508084
+  },
+  {
+    "location": {
+      "file": "policy/orders_authz_test.rego",
+      "row": 8,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_allow",
+    "duration": 3878666
+  },
+  {
+    "location": {
+      "file": "policy/orders_authz_test.rego",
+      "row": 21,
+      "col": 1
+    },
+    "package": "data.orders_authz",
+    "name": "test_deny_write",
+    "duration": 8785959
+  }
+]

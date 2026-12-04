@@ -1,0 +1,99 @@
+{
+  "source_commit": "fe0169cc1472a887468f797b1a38c6488764df5b",
+  "main_d_points": 85.0,
+  "clean_clone_d_points": 85.0,
+  "files_compared": 18,
+  "mismatches": [],
+  "checks": [
+    {
+      "path": "preflight.json",
+      "sha256": "c8c64cbc2455a6155b71f0b9d120b704f982b9c1d5c3ab035729ea48c9cdeba0",
+      "matches": true
+    },
+    {
+      "path": "baseline.json",
+      "sha256": "e7e87fdabf78616be219a7d6d9f426df1e80dd0d71f2a33ac8d3af9164335e89",
+      "matches": true
+    },
+    {
+      "path": "quality.json",
+      "sha256": "41963a909065f070fc7a7c77a7ed5977891d15f8229774c7cd1f2bf408e0495c",
+      "matches": true
+    },
+    {
+      "path": "gate.json",
+      "sha256": "93abfa1146f36f919ec00058b810b6fa041ae53844a98e7bc20423642db85aae",
+      "matches": true
+    },
+    {
+      "path": "integration.json",
+      "sha256": "cfde274c61535c7ad2d2c10bf58b3b54459cb72c9ae83ea5827c6ba9417c553f",
+      "matches": true
+    },
+    {
+      "path": "quarantine.jsonl",
+      "sha256": "6ab9811030e16f10722b4cfa32d6ec0611e25f1933e474ac8ac91a23fd33ed5f",
+      "matches": true
+    },
+    {
+      "path": "ci/results.xml",
+      "sha256": "314ea0c52dc3014b61cbd961aa8fef624460a5a33641a09337f0d9c798274478",
+      "matches": true
+    },
+    {
+      "path": "ci/summary.json",
+      "sha256": "6234c2529f71372f0315d802cc1927f8d5add1b93db2dadc23737e2c2164a1cb",
+      "matches": true
+    },
+    {
+      "path": "pii.json",
+      "sha256": "93e76651a73fdb7f94083c7a3159a392edcd643b8abf080b77f3037b14d23a83",
+      "matches": true
+    },
+    {
+      "path": "audit.jsonl",
+      "sha256": "e214076112dc998710a5e6cf851a83350f2c2babe4b3e9f5fb18429f42012b23",
+      "matches": true
+    },
+    {
+      "path": "access.json",
+      "sha256": "d212478cf028023b6a579a0dd0565490a2d9f55c86981b753bc7cbb4545c2403",
+      "matches": true
+    },
+    {
+      "path": "score_public.json",
+      "sha256": "8df8c6ace9e3cebb20b4638f14afcfc6e6d2cc640a4d79616051dc5eb96157af",
+      "matches": true
+    },
+    {
+      "path": "lineage/deck/events.jsonl",
+      "sha256": "254970a7df39f8a504f07976df79af0f4a9a96c323605d3760636c9d479114f5",
+      "matches": true
+    },
+    {
+      "path": "lineage/deck/impact.json",
+      "sha256": "c1c1e22d7e260681ebf565590d4be5252f2831baa2031a8dfdb5a44bb544b452",
+      "matches": true
+    },
+    {
+      "path": "lineage/deck/graph.mmd",
+      "sha256": "8b52cb4985e5630ff6639b0154b1d981244548ede606e3b311f8d4b82f4edbf8",
+      "matches": true
+    },
+    {
+      "path": "lineage/full/events.jsonl",
+      "sha256": "488648a9f736106b1ed36a3a0c040cbe3a417dc214656985d8d99fd76348f1f8",
+      "matches": true
+    },
+    {
+      "path": "lineage/full/impact.json",
+      "sha256": "08825099e1e14f9c69caa366bef422bba65f13cb84751f6796c3764dd776955c",
+      "matches": true
+    },
+    {
+      "path": "lineage/full/graph.mmd",
+      "sha256": "91bb2c491a2d3951b33d8b6813f2c9d92d9c985d02cf25b9bedc2b4f9b09f310",
+      "matches": true
+    }
+  ]
+}
